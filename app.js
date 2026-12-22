@@ -165,7 +165,8 @@ Object.keys(settings.shared_pages.favicons).forEach(function(key, index, map) {
 if (default_favicon != '')
   app.use(favicon(path.join('./public', default_favicon)));
 
-app.use(logger('dev'));
+// successful requests are already recorded in the nginx access log
+app.use(logger('dev', { skip: function (req, res) { return res.statusCode < 400; } }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
